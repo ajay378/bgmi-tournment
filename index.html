@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BGMI Tournaments</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Admin Floating Button -->
+    <button class="admin-fab" onclick="openAdminLogin()" title="Admin Panel">
+        🔒
+    </button>
+
+    <!-- Admin Login Modal -->
+    <div class="modal-overlay" id="admin-login-modal">
+        <div class="modal-card admin-login-card">
+            <button class="modal-close" onclick="closeAdminLogin()">&times;</button>
+            <h2 class="modal-title">Admin<br><span class="modal-map-name">Login</span></h2>
+            <div class="modal-divider"></div>
+
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label for="admin-user">Username <span class="req">*</span></label>
+                    <input type="text" id="admin-user" placeholder="Enter username" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="admin-pass">Password <span class="req">*</span></label>
+                    <input type="password" id="admin-pass" placeholder="Enter password" required>
+                </div>
+                <p class="login-error" id="login-error" style="display:none;">❌ Invalid username or password</p>
+                <button type="submit" class="submit-btn admin-login-btn">Login</button>
+            </form>
+        </div>
+    </div>
+    <div class="tournament-container">
+        <div class="header">
+            <h1>BGMI <span class="highlight">TOURNAMENTS</span></h1>
+            <p>Select your battleground and conquer the leaderboard.</p>
+        </div>
+
+        <div class="cards-wrapper">
+            <!-- Erangel Card -->
+            <div class="tourney-card erangel-card">
+                <div class="card-image">
+                    <div class="overlay"></div>
+                    <h2 class="card-title">Erangel Tournament</h2>
+                </div>
+                <div class="card-content">
+                    <div class="info-row">
+                        <span class="label">Map</span>
+                        <span class="value">Erangel</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Price</span>
+                        <span class="value highlight-price">₹349 <small>per squad</small></span>
+                    </div>
+                    <div class="action-btn-container">
+                        <button onclick="openModal('erangel')" class="book-btn erangel-btn">
+                            <span class="btn-text">Book Erangel Slot</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TDM Card -->
+            <div class="tourney-card tdm-card">
+                <div class="card-image tdm-img">
+                    <div class="overlay"></div>
+                    <h2 class="card-title">TDM Tournament</h2>
+                </div>
+                <div class="card-content">
+                    <div class="info-row">
+                        <span class="label">Mode</span>
+                        <span class="value">4v4</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Price</span>
+                        <span class="value highlight-price">₹249 <small>per squad</small></span>
+                    </div>
+                    <div class="action-btn-container">
+                        <button onclick="openModal('tdm')" class="book-btn tdm-btn">
+                            <span class="btn-text">Book TDM Slot</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- More Information Section -->
+        <div class="more-info-section">
+            <h3 class="info-title">MORE INFORMATION</h3>
+            <div class="info-content">
+                <div class="contact-box">
+                    <span class="contact-icon">📱</span>
+                    <div class="contact-details">
+                        <span class="contact-label">Organizers Mobile</span>
+                        <span class="contact-number">+91 93983 11223</span>
+                        <span class="contact-number">+91 81795 10289</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ ERANGEL REGISTRATION MODAL ============ -->
+    <div class="modal-overlay" id="erangel-modal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal('erangel')">&times;</button>
+            <h2 class="modal-title">Register:<br><span class="modal-map-name">Erangel Match</span></h2>
+            <div class="modal-divider"></div>
+
+            <form id="erangel-form" onsubmit="submitForm(event, 'erangel')">
+                <div class="form-group">
+                    <label for="erangel-team">Team Name <span class="req">*</span></label>
+                    <input type="text" id="erangel-team" placeholder="Enter Squad Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="erangel-captain">Captain Name <span class="req">*</span></label>
+                    <input type="text" id="erangel-captain" placeholder="In-Game Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="erangel-phone">Phone Number <span class="req">*</span></label>
+                    <input type="tel" id="erangel-phone" placeholder="10-digit number" pattern="[0-9]{10}" required>
+                </div>
+
+                <div class="roster-section">
+                    <h3 class="roster-title">Roster UIDs</h3>
+                    <div class="form-group">
+                        <label for="erangel-uid1">Player 1 UID <span class="req">*</span></label>
+                        <input type="number" id="erangel-uid1" placeholder="Enter UID" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="erangel-uid2">Player 2 UID <span class="req">*</span></label>
+                        <input type="number" id="erangel-uid2" placeholder="Enter UID" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="erangel-uid3">Player 3 UID <span class="req">*</span></label>
+                        <input type="number" id="erangel-uid3" placeholder="Enter UID" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="erangel-uid4">Player 4 UID <span class="req">*</span></label>
+                        <input type="number" id="erangel-uid4" placeholder="Enter UID" min="0" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn erangel-submit">Register &amp; Pay ₹349</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============ TDM REGISTRATION MODAL ============ -->
+    <div class="modal-overlay" id="tdm-modal">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeModal('tdm')">&times;</button>
+            <h2 class="modal-title">Register:<br><span class="modal-map-name">TDM Match</span></h2>
+            <div class="modal-divider"></div>
+
+            <form id="tdm-form" onsubmit="submitForm(event, 'tdm')">
+                <div class="form-group">
+                    <label for="tdm-team">Team Name <span class="req">*</span></label>
+                    <input type="text" id="tdm-team" placeholder="Enter Squad Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="tdm-captain">Captain Name <span class="req">*</span></label>
+                    <input type="text" id="tdm-captain" placeholder="In-Game Name" required>
+                </div>
+                <div class="form-group">
+                    <label for="tdm-phone">Phone Number <span class="req">*</span></label>
+                    <input type="tel" id="tdm-phone" placeholder="10-digit number" pattern="[0-9]{10}" required>
+                </div>
+
+                <div class="roster-section">
+                    <h3 class="roster-title">Roster UIDs</h3>
+                    <div class="form-group">
+                        <label for="tdm-uid1">Player 1 UID <span class="req">*</span></label>
+                        <input type="number" id="tdm-uid1" placeholder="Enter UID" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tdm-uid2">Player 2 UID <span class="req">*</span></label>
+                        <input type="number" id="tdm-uid2" placeholder="Enter UID" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tdm-uid3">Player 3 UID <span class="req">*</span></label>
+                        <input type="number" id="tdm-uid3" placeholder="Enter UID" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tdm-uid4">Player 4 UID <span class="req">*</span></label>
+                        <input type="number" id="tdm-uid4" placeholder="Enter UID" min="0" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn tdm-submit">Register &amp; Pay ₹249</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============ PAYMENT QR MODAL ============ -->
+    <div class="modal-overlay" id="payment-modal">
+        <div class="modal-card payment-modal-card">
+            <button class="modal-close" onclick="closePaymentModal()">&times;</button>
+            <h2 class="modal-title">Payment<br><span class="modal-map-name" id="payment-match-name"></span></h2>
+            <div class="modal-divider"></div>
+
+            <!-- Step 1: QR Code -->
+            <p class="pay-step"><span class="step-num">1.</span> Scan the QR code to pay</p>
+            <div class="qr-container">
+                <div class="qr-glow-border">
+                    <img src="payment-qr.jpg" alt="Payment QR Code" class="qr-image">
+                </div>
+            </div>
+
+            <!-- UPI ID -->
+            <div class="upi-id-box">
+                <span class="upi-label">UPI ID:</span>
+                <span class="upi-value" id="upi-id-display">8179510289@ptyes</span>
+                <button class="copy-btn" onclick="copyUPI()" title="Copy UPI ID">📋</button>
+            </div>
+
+            <!-- Step 2: Pay fee -->
+            <p class="pay-step"><span class="step-num">2.</span> Pay the entry fee: <span class="fee-amount" id="payment-fee"></span></p>
+
+            <!-- Step 3 -->
+            <p class="pay-step"><span class="step-num">3.</span> Take screenshot of payment confirmation</p>
+
+            <!-- Step 4 -->
+            <p class="pay-step"><span class="step-num">4.</span> Upload screenshot and submit</p>
+
+            <!-- Upload Screenshot -->
+            <div class="upload-section">
+                <label class="upload-label">Upload Payment Screenshot <span class="req">*</span></label>
+                <div class="upload-box" id="upload-box" onclick="document.getElementById('screenshot-input').click()">
+                    <input type="file" id="screenshot-input" accept="image/*" onchange="handleFileUpload(this)" hidden>
+                    <span class="upload-icon">📷</span>
+                    <span class="upload-text" id="upload-text">Choose file...</span>
+                </div>
+                <div class="file-preview" id="file-preview" style="display:none;">
+                    <img id="preview-img" alt="Preview">
+                    <button class="remove-file" onclick="removeFile()">✕ Remove</button>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button class="submit-btn payment-submit" id="payment-submit-btn" onclick="submitPayment()">
+                Submit Payment
+            </button>
+        </div>
+    </div>
+
+    <!-- ============ SUCCESS MODAL ============ -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="modal-card success-modal-card">
+            <!-- Animated Checkmark -->
+            <div class="success-icon">
+                <svg class="checkmark-svg" viewBox="0 0 80 80">
+                    <circle class="checkmark-circle" cx="40" cy="40" r="36" fill="none" stroke="#2ecc71" stroke-width="3"/>
+                    <path class="checkmark-check" d="M24 42 L35 53 L56 28" fill="none" stroke="#2ecc71" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <h2 class="success-title">Registration<br>Successful!</h2>
+
+            <p class="success-message">Your payment screenshot has been received. Our team will verify and confirm your slot.</p>
+
+            <div class="whatsapp-section">
+                <p class="whatsapp-text">Join our WhatsApp group for match updates, room IDs, and tournament information:</p>
+                <a href="https://chat.whatsapp.com/IiqCFQjGPqJFjQqW4A36Xw?mode=gi_t" target="_blank" class="whatsapp-btn">
+                    Join WhatsApp Group
+                </a>
+            </div>
+
+            <div class="success-divider"></div>
+
+            <button class="back-home-btn" onclick="closeSuccessModal()">Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        let currentPaymentType = '';
+        let currentRegistration = null;
+
+        function openModal(type) {
+            document.getElementById(type + '-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(type) {
+            document.getElementById(type + '-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function openPaymentModal(type) {
+            currentPaymentType = type;
+            const prices = { erangel: '₹349', tdm: '₹249' };
+            const names = { erangel: 'Erangel Match', tdm: 'TDM Match' };
+
+            document.getElementById('payment-match-name').textContent = names[type];
+            document.getElementById('payment-fee').textContent = prices[type];
+            document.getElementById('payment-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePaymentModal() {
+            document.getElementById('payment-modal').classList.remove('active');
+            document.body.style.overflow = '';
+            removeFile();
+        }
+
+        // Close modal when clicking outside the card
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', function (e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        function submitForm(e, type) {
+            e.preventDefault();
+
+            // Capture registration details
+            currentRegistration = {
+                id: Date.now(),
+                tournament: type.toUpperCase(),
+                teamName: document.getElementById(type + '-team').value,
+                captainName: document.getElementById(type + '-captain').value,
+                phone: document.getElementById(type + '-phone').value,
+                player1UID: parseInt(document.getElementById(type + '-uid1').value),
+                player2UID: parseInt(document.getElementById(type + '-uid2').value),
+                player3UID: parseInt(document.getElementById(type + '-uid3').value),
+                player4UID: parseInt(document.getElementById(type + '-uid4').value),
+                price: type === 'erangel' ? '₹349' : '₹249',
+                registeredAt: new Date().toLocaleString('en-IN'),
+                paymentStatus: 'pending'
+            };
+
+            // Close reg modal, open payment modal
+            closeModal(type);
+            setTimeout(() => {
+                openPaymentModal(type);
+            }, 300);
+        }
+
+        function copyUPI() {
+            const upiId = document.getElementById('upi-id-display').textContent;
+            navigator.clipboard.writeText(upiId).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = '✅';
+                setTimeout(() => { btn.textContent = '📋'; }, 2000);
+            }).catch(() => {
+                const el = document.createElement('textarea');
+                el.value = upiId;
+                document.body.appendChild(el);
+                el.select();
+                document.execCommand('copy');
+                document.body.removeChild(el);
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = '✅';
+                setTimeout(() => { btn.textContent = '📋'; }, 2000);
+            });
+        }
+
+        function handleFileUpload(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                document.getElementById('upload-text').textContent = file.name;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('preview-img').src = e.target.result;
+                    document.getElementById('file-preview').style.display = 'block';
+                    document.getElementById('upload-box').style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removeFile() {
+            document.getElementById('screenshot-input').value = '';
+            document.getElementById('upload-text').textContent = 'Choose file...';
+            document.getElementById('file-preview').style.display = 'none';
+            document.getElementById('upload-box').style.display = 'flex';
+        }
+
+        function submitPayment() {
+            const fileInput = document.getElementById('screenshot-input');
+            if (!fileInput.files || !fileInput.files[0]) {
+                alert('⚠️ Please upload your payment screenshot before submitting.');
+                return;
+            }
+
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                // Save registration to localStorage
+                if (currentRegistration) {
+                    currentRegistration.paymentStatus = 'screenshot_uploaded';
+                    currentRegistration.paymentSubmittedAt = new Date().toLocaleString('en-IN');
+                    currentRegistration.screenshotData = e.target.result; // Store base64 image data
+
+                    // Get existing registrations or start fresh
+                    let registrations = JSON.parse(localStorage.getItem('bgmi_registrations') || '[]');
+                    registrations.push(currentRegistration);
+                    localStorage.setItem('bgmi_registrations', JSON.stringify(registrations));
+
+                    // Reset form
+                    const form = document.getElementById(currentPaymentType + '-form');
+                    if (form) form.reset();
+                    currentRegistration = null;
+                }
+
+                // Close payment modal, show success screen
+                closePaymentModal();
+                setTimeout(() => {
+                    document.getElementById('success-modal').classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }, 300);
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ======= ADMIN LOGIN =======
+        function openAdminLogin() {
+            document.getElementById('admin-login-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('login-error').style.display = 'none';
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('admin-login-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('admin-user').value;
+            const pass = document.getElementById('admin-pass').value;
+
+            // Admin credentials
+            if (user === 'admin' && pass === 'bgmi2026') {
+                sessionStorage.setItem('bgmi_admin_auth', 'true');
+                window.location.href = 'admin.html';
+            } else {
+                document.getElementById('login-error').style.display = 'block';
+                document.getElementById('admin-pass').value = '';
+            }
+        }
+    </script>
+</body>
+</html>
